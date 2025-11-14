@@ -1,5 +1,6 @@
 package es.palomafp.aadd.inm.gestor;
 
+import java.io.FileInputStream;
 import java.util.Properties;
 
 /**
@@ -11,7 +12,7 @@ import java.util.Properties;
  * @date 31 oct 2025
  */
 public class GestorFicheroConfiguracion {
-	private static final String RUTA_FICHERO_CONFIGURACION = "config/conf.properties";
+	private static final String RUTA_FICHERO_CONFIGURACION = "config/config.properties";
 	private static Properties propiedades;
 	
 	private GestorFicheroConfiguracion() {
@@ -21,10 +22,10 @@ public class GestorFicheroConfiguracion {
 		propiedades= new Properties();
 		try {
 			// Fichero que está en el classpath
-			propiedades.load(GestorFicheroConfiguracion.class.getClassLoader().getResourceAsStream(RUTA_FICHERO_CONFIGURACION));
+			//propiedades.load(GestorFicheroConfiguracion.class.getClassLoader().getResourceAsStream(RUTA_FICHERO_CONFIGURACION));
 			
 			// Fichero con ruta relativa al proyecto
-//			propiedades.load(new FileInputStream(RUTA_FICHERO_CONFIGURACION));
+			propiedades.load(new FileInputStream(RUTA_FICHERO_CONFIGURACION));
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

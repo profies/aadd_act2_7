@@ -3,7 +3,8 @@ package es.palomafp.aadd.inm;
 import java.util.List;
 
 import es.palomafp.aadd.inm.dao.IRepartoDAO;
-import es.palomafp.aadd.inm.dao.impl.RepartoDaoGeneral;
+import es.palomafp.aadd.inm.dao.impl.RepartoDaoJDBC;
+import es.palomafp.aadd.inm.util.ConversorTiposDatosYFormatos;
 import es.palomafp.aadd.inm.vo.Reparto;
 
 /**
@@ -21,16 +22,19 @@ public class GestorCine {
 	}
 
 	private void imprimirRepartoPeliculasActorTerminaEnT() {
-		IRepartoDAO iRepartoDAO = new RepartoDaoGeneral();
+		IRepartoDAO iRepartoDAO = new RepartoDaoJDBC();
 		List<Reparto> listaReparto = iRepartoDAO.obtenerListaRepartoPeliculasNombreActorTerminaT();
 		for (Reparto reparto : listaReparto) {
-			System.out.println(reparto);
+//			System.out.println(reparto);
 			String textoImprimir = """
-					%s, que nació en %s (%s),
-					participó en la película '%s', rodada
-					en %s (%s) y dirigida por %d
-					que nació en %s (%s) el %s.
+					%s, que nació en %s (%s), participó en la película 
+					'%s', rodada en %s (%s) y dirigida por 
+					%s que nació en %s (%s) el %s.
 					""";
+			String fechaNacimientoFormateada = null;
+			if (reparto.getPelicula().getDirector().getFechaNacimiento()!=null) {
+				ConversorTiposDatosYFormatos.convertirDateAString(reparto.getPelicula().getDirector().getFechaNacimiento(), "dd/MM/yyyy");
+			}
 			textoImprimir= String.format(textoImprimir, reparto.getActor().getNombre(),
 					reparto.getActor().getPaisNacimiento().getNombre(),
 					reparto.getActor().getPaisNacimiento().getContinente().getNombre(),
@@ -38,8 +42,8 @@ public class GestorCine {
 					reparto.getPelicula().getPaisLocalizacion().getContinente().getNombre(),
 					reparto.getPelicula().getDirector().getNombre(),
 					reparto.getPelicula().getDirector().getPaisNacimiento().getNombre(),
-					reparto.getPelicula().getDirector().getPaisNacimiento().getContinente(),
-					reparto.getPelicula().getDirector().getFechaNacimiento());
+					reparto.getPelicula().getDirector().getPaisNacimiento().getContinente().getNombre(),
+					fechaNacimientoFormateada);
 			System.out.println(textoImprimir);
 		}
 	}
