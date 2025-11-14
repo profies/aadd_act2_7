@@ -33,7 +33,7 @@ public class GestorCine {
 					""";
 			String fechaNacimientoFormateada = null;
 			if (reparto.getPelicula().getDirector().getFechaNacimiento()!=null) {
-				ConversorTiposDatosYFormatos.convertirDateAString(reparto.getPelicula().getDirector().getFechaNacimiento(), "dd/MM/yyyy");
+				fechaNacimientoFormateada=ConversorTiposDatosYFormatos.convertirDateAString(reparto.getPelicula().getDirector().getFechaNacimiento(), "dd/MM/yyyy");
 			}
 			textoImprimir= String.format(textoImprimir, reparto.getActor().getNombre(),
 					reparto.getActor().getPaisNacimiento().getNombre(),
